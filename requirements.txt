@@ -1,5 +1,5 @@
 # Core only — benchmarks' optional backends live in requirements-extras.txt.
-numpy>=1.26
+numpy>=2.0    # np.trapezoid
 scipy>=1.11
 matplotlib>=3.8
 pytest>=8.0
