@@ -1,8 +1,12 @@
-# GeoValification
+# GeoValid
 
-A verification & validation (V&V) methodology handbook and Python toolkit (`geoval`) for
-computational geophysics research: forward simulation, data processing, inversion/ML, and
-reproducibility.
+**Trust your geophysics results: a practical verification & validation (V&V) handbook and
+Python toolkit that gate wave simulations, processing chains, and inversion/ML pipelines
+against analytical solutions and independent tools — so every result carries evidence it
+is numerically and physically sound before it is interpreted.**
+
+GeoValid (package name `geoval`) covers the four stages of a computational-geophysics
+workflow: forward simulation, data processing, inversion/ML, and reproducibility.
 
 **Core axiom** (adopted from the Manuscript-2 validation plan): *every calculation is verified
 against an established, publicly used independent tool or an analytical solution — never only
@@ -45,6 +49,32 @@ Every `Tolerance` carries a mandatory `rationale` — see `handbook/08_gate_desi
 - [08 Gate design](handbook/08_gate_design.md) — how to choose quantitative acceptance criteria
 - [09 When results look wrong](handbook/09_when_results_look_wrong.md) — debugging decision tree
 - [References](handbook/references.md)
+
+## Roadmap
+
+Done (v0.1, 2026-08):
+
+- Handbook: core chapters in full (concepts/taxonomy, assumptions audit, benchmark
+  catalog, gate design); per-stage chapters as working checklists + decision trees
+- Toolkit: checks/report framework (every tolerance requires a written rationale;
+  reports carry a provenance manifest), independent metrics (traveltime, band-limited
+  amplitude, NRMS/NCC, Kristeková time-frequency GOF), analytical Green's functions,
+  exact 1D Goupillaud reflectivity, disba dispersion wrap, SPECFEM IO adapters
+- Benchmarks passing end-to-end vs Devito: homogeneous 2D acoustic vs analytic line
+  source (traveltime 0.025%, spreading 0.18%); 1D two-layer vs closed-form
+  reflectivity (traveltime 0.10%, reflection coefficient 0.44%)
+- 54-test suite incl. mutation tests proving every gate can FAIL
+
+Next:
+
+- Lamb's problem adapter for Gar6more2D (Cagniard–de Hoop reference; build docs in
+  `benchmarks/lamb_halfspace/`)
+- MASW-vs-disba dispersion benchmark; pyrocko `ahfullgreen` cross-check of the
+  in-house Green's functions
+- Pilot retrofit on a production SPECFEM3D study (boundary-accuracy, mesh-refinement,
+  strain-identity, and dispersion gates as `geoval` checks)
+- Deepen the per-stage handbook chapters from pilot experience
+- CI, tutorials, and PyPI packaging for outside users
 
 ## Relationship to other repos
 
