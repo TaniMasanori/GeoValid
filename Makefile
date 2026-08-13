@@ -5,7 +5,9 @@ VPIP    := $(VENV)/bin/pip
 
 CONDA   ?= /home/masa/miniconda3/bin/conda
 
-.PHONY: venv install test test-extras lint figlint clean benchmark-greens
+.PHONY: venv install install-extras test test-extras lint figlint clean \
+        benchmark-greens benchmark-reflectivity benchmark-dispersion \
+        benchmarks results
 
 venv:
 	$(PY) -m venv $(VENV)
@@ -40,6 +42,18 @@ benchmark-greens:
 benchmark-reflectivity:
 	$(CONDA) run -n devito python benchmarks/reflectivity_layered/run_devito_1d.py
 	$(VPY) benchmarks/reflectivity_layered/compare_reflectivity.py
+
+# venv-only (no Devito): disba reference curve vs closed-form anchors
+benchmark-dispersion:
+	$(VPY) benchmarks/dispersion_layered/run_disba_layered.py
+	$(VPY) benchmarks/dispersion_layered/compare_dispersion.py
+
+benchmarks: benchmark-greens benchmark-reflectivity benchmark-dispersion
+
+# promote clean PASS/WARN reports + figures from out/ into the committed
+# results/ tree (refuses dirty-tree or SKIP/FAIL reports)
+results:
+	$(VPY) scripts/promote_results.py
 
 clean:
 	rm -rf .pytest_cache .ruff_cache src/geoval.egg-info

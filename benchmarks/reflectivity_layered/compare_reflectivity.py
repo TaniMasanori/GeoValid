@@ -20,11 +20,15 @@ from pathlib import Path
 
 import numpy as np
 
-from geoval.benchmarks.greens import ricker
-from geoval.benchmarks.reflectivity1d import impulse_response
-from geoval.checks import Check, Report, Tolerance
-from geoval.metrics.traveltime import xcorr_lag
-from geoval.metrics.waveform import ncc
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "scripts"))
+import figstyle  # noqa: E402
+
+from geoval.benchmarks.greens import ricker  # noqa: E402
+from geoval.benchmarks.reflectivity1d import impulse_response  # noqa: E402
+from geoval.checks import Check, Report, Tolerance  # noqa: E402
+from geoval.metrics.traveltime import xcorr_lag  # noqa: E402
+from geoval.metrics.waveform import ncc  # noqa: E402
 
 OUT = Path(__file__).parent / "out"
 
@@ -121,6 +125,46 @@ def main():
          Tolerance("goupillaud_amp_err", "<", 1e-9,
                    "Goupillaud amplitude is exact by construction; any "
                    "deviation is a module bug, not physics")]))
+
+    figstyle.apply("paper")
+    import matplotlib.pyplot as plt  # noqa: E402
+    fig, (ax_a, ax_b) = plt.subplots(2, 1, figsize=(6.5, 6))
+
+    # panel A: full trace with predicted event times and Goupillaud amplitude
+    ax_a.plot(t, trace / np.max(np.abs(w_dir)), color=figstyle.COLORS["pred"],
+              label="Devito trace (direct-peak normalized)")
+    ax_a.axvline(t_direct + t0, color=figstyle.COLORS["true"], linestyle="--",
+                 label="predicted direct / reflection")
+    ax_a.axvline(t_refl + t0, color=figstyle.COLORS["true"], linestyle="--")
+    ax_a.plot(t_refl + t0, r_expected, "o", color=figstyle.COLORS["true"],
+              markerfacecolor="none",
+              label=f"Goupillaud: r = {r_expected:.1f}")
+    ax_a.set_xlabel("Time (s)")
+    ax_a.set_ylabel("Amplitude (normalized)")
+    ax_a.legend(loc="upper right")
+
+    # panel B: peak-aligned, peak-normalized event segments (shape evidence);
+    # the integrated wavelet is the step-response register-row diagnostic
+    t_rel = (np.arange(w_dir.size) - w_dir.size // 2) * dt
+    ax_b.plot(t_rel, w_dir / np.max(np.abs(w_dir)),
+              color=figstyle.COLORS["pred"], label="direct event")
+    ax_b.plot(t_rel, w_ref / np.max(np.abs(w_ref)),
+              color=figstyle.COLORS["das"],
+              label=f"reflection (NCC={shape_ncc:.5f})")
+    ax_b.plot(t_rel, w_int / np.max(np.abs(w_int)),
+              color=figstyle.COLORS["true"], linestyle="--",
+              label="integrated wavelet (step response)")
+    ax_b.set_xlabel("Time relative to event peak (s)")
+    ax_b.set_ylabel("Amplitude (normalized)")
+    ax_b.legend(loc="upper right")
+
+    fig.suptitle("1D layered: Devito vs closed-form reflectivity")
+    fig_path = figstyle.save(
+        fig, report.figures_dir / "fig_trace_events.png",
+        command="venv/bin/python benchmarks/reflectivity_layered/compare_reflectivity.py",
+        inputs={"devito_shot1d": str(OUT / "devito_shot1d.npz")},
+        params=meta, mode="paper", image_heavy=False)
+    report.results[0].figures.append(fig_path)
 
     paths = report.write(
         command="venv/bin/python benchmarks/reflectivity_layered/compare_reflectivity.py",
