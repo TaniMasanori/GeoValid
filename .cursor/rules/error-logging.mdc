@@ -1,0 +1,41 @@
+---
+description: Record runtime errors in the central error log to prevent recurrence
+alwaysApply: true
+---
+
+# Error Logging — GeoValification
+
+Central log: `docs/20260813_error_log.md`.
+
+## Flow
+
+1. **Search first.** Before debugging any runtime error, search the central log for the
+   error message or symptom; apply a documented fix if one exists.
+2. **Record after resolving.** Append a new entry to the top of `Entries (newest first)`
+   using the template in the log file.
+3. **Detail doc for non-trivial fixes.** Create `docs/<YYYYMMDD>_<topic>_error_fix.md`
+   and link it from the entry's Reference field.
+
+## Must-log categories
+
+- Python tracebacks from benchmark runners, check/report code, metrics, IO adapters,
+  or figure generation.
+- Silent numerical failures: NaN, wrong-by-orders-of-magnitude metrics, a gate that
+  PASSes on corrupted input (a gate that cannot fail verifies nothing).
+- External-tool integration failures: Gar6more2D build/run errors, Devito conda-env
+  invocation, disba/pyrocko import or API mismatches.
+- File-format surprises: `.semv` layout, STATIONS 2D-vs-3D column differences,
+  `.npy` gather shape/dtype mismatches.
+- Environment/dependency/import errors (venv vs conda env confusion included).
+
+## Style
+
+- Paste error messages verbatim in fenced blocks.
+- Reference files instead of duplicating large code.
+- Keep central-log entries short; long analyses go in the per-error fix doc.
+
+## Do Not
+
+- Delete past entries — supersede with a new dated entry that links back.
+- Log purely cosmetic one-offs.
+- Commit secrets or huge raw logs.
