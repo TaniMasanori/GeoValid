@@ -1,0 +1,38 @@
+{
+  "generation": {
+    "command": "venv/bin/python benchmarks/greens_homog/compare_devito_analytic.py",
+    "script": "/home/masa/GeoValification/benchmarks/greens_homog/compare_devito_analytic.py",
+    "timestamp_utc": "2026-08-13T22:55:33.780346+00:00",
+    "output_figure": "/home/masa/GeoValification/benchmarks/greens_homog/out/figures/fig_overlay_traces.png"
+  },
+  "input_files": {
+    "devito_shot": "/home/masa/GeoValification/benchmarks/greens_homog/out/devito_shot.npz"
+  },
+  "parameters": {
+    "c": 2000.0,
+    "f0": 10.0,
+    "t0": 0.15,
+    "dx": 5.0,
+    "dt": 0.001,
+    "tmax": 1.3,
+    "extent": 4000.0,
+    "space_order": 8,
+    "offsets": [
+      300.0,
+      600.0,
+      900.0,
+      1200.0
+    ],
+    "boundary": "none (domain sized so echoes arrive after TMAX)",
+    "solver": "devito 2nd-order-time acoustic, no damping"
+  },
+  "plot_settings": {
+    "mode": "paper",
+    "dpi": 300,
+    "figure_size_inches": [
+      6.5,
+      7.0
+    ],
+    "colormap": null
+  }
+}

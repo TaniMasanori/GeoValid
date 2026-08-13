@@ -1,0 +1,35 @@
+{
+  "generation": {
+    "command": "venv/bin/python benchmarks/reflectivity_layered/compare_reflectivity.py",
+    "script": "/home/masa/GeoValification/benchmarks/reflectivity_layered/compare_reflectivity.py",
+    "timestamp_utc": "2026-08-13T22:55:37.536622+00:00",
+    "output_figure": "/home/masa/GeoValification/benchmarks/reflectivity_layered/out/figures/fig_trace_events.png"
+  },
+  "input_files": {
+    "devito_shot1d": "/home/masa/GeoValification/benchmarks/reflectivity_layered/out/devito_shot1d.npz"
+  },
+  "parameters": {
+    "c1": 2000.0,
+    "c2": 3000.0,
+    "z_interface": 1900.0,
+    "z_src": 1400.0,
+    "z_rec": 1300.0,
+    "dx": 1.0,
+    "dt": 0.0001,
+    "f0": 25.0,
+    "t0": 0.06,
+    "tmax": 0.9,
+    "space_order": 8,
+    "density": "constant",
+    "solver": "devito 1D acoustic, Dirichlet edges (echo-free window)"
+  },
+  "plot_settings": {
+    "mode": "paper",
+    "dpi": 300,
+    "figure_size_inches": [
+      6.5,
+      6.0
+    ],
+    "colormap": null
+  }
+}

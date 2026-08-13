@@ -1,0 +1,159 @@
+{
+  "title": "1D layered: Devito vs closed-form reflectivity",
+  "overall": "PASS",
+  "checks": [
+    {
+      "name": "reflection traveltime",
+      "status": "PASS",
+      "metrics": {
+        "t_refl_measured": 0.5494673886320429,
+        "t_refl_expected": 0.55,
+        "traveltime_rel_err": 0.0009683843053765915
+      },
+      "tolerances": [
+        {
+          "metric": "traveltime_rel_err",
+          "op": "<",
+          "value": 0.01,
+          "warn": null,
+          "rationale": "cross-solver traveltime band (<1%), Manuscript-2 validation plan \u00a74.1",
+          "metric_value": 0.0009683843053765915,
+          "status": "PASS"
+        }
+      ],
+      "figures": [
+        "/home/masa/GeoValification/benchmarks/reflectivity_layered/out/figures/fig_trace_events.png"
+      ],
+      "details": ""
+    },
+    {
+      "name": "reflection coefficient",
+      "status": "PASS",
+      "metrics": {
+        "refl_over_direct": 0.20087939500808716,
+        "r_expected": 0.2,
+        "amp_rel_err": 0.004396915435791016
+      },
+      "tolerances": [
+        {
+          "metric": "amp_rel_err",
+          "op": "<",
+          "value": 0.05,
+          "warn": null,
+          "rationale": "in-band amplitude band (<5%) on the injection-scale-free reflection/direct ratio, Manuscript-2 plan \u00a74.1",
+          "metric_value": "0.0043969154",
+          "status": "PASS"
+        }
+      ],
+      "figures": [],
+      "details": ""
+    },
+    {
+      "name": "event waveform shape",
+      "status": "PASS",
+      "metrics": {
+        "shape_ncc": 0.9999764258313153,
+        "step_ncc": 0.999979367709078
+      },
+      "tolerances": [
+        {
+          "metric": "shape_ncc",
+          "op": ">=",
+          "value": 0.99,
+          "warn": null,
+          "rationale": "1D: direct and reflected events must share a waveform; disagreement means dispersion or windowing error",
+          "metric_value": 0.9999764258313153,
+          "status": "PASS"
+        }
+      ],
+      "figures": [],
+      "details": "step_ncc is the ungated register-row diagnostic: the 1D Green's function is a step response, so the recorded event should correlate with the time-integrated wavelet."
+    },
+    {
+      "name": "Goupillaud module cross-check",
+      "status": "PASS",
+      "metrics": {
+        "goupillaud_t": 0.55,
+        "goupillaud_amp": 0.2,
+        "goupillaud_t_err": 0.0,
+        "goupillaud_amp_err": 0.0
+      },
+      "tolerances": [
+        {
+          "metric": "goupillaud_t_err",
+          "op": "<",
+          "value": 0.01,
+          "warn": null,
+          "rationale": "geoval.reflectivity1d must reproduce the closed-form event it is trusted to predict elsewhere",
+          "metric_value": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "goupillaud_amp_err",
+          "op": "<",
+          "value": 1e-09,
+          "warn": null,
+          "rationale": "Goupillaud amplitude is exact by construction; any deviation is a module bug, not physics",
+          "metric_value": 0.0,
+          "status": "PASS"
+        }
+      ],
+      "figures": [],
+      "details": ""
+    }
+  ],
+  "generation": {
+    "command": "venv/bin/python benchmarks/reflectivity_layered/compare_reflectivity.py",
+    "timestamp_utc": "2026-08-13T22:55:37.544816+00:00",
+    "host": "masa-System-Product-Name",
+    "python": "3.13.5",
+    "packages": {
+      "geoval": "0.1.0",
+      "numpy": "2.5.2",
+      "scipy": "1.18.0",
+      "matplotlib": "3.11.1"
+    },
+    "geoval_git": {
+      "root": "/home/masa/GeoValification",
+      "sha": "179dc4bd7e9fd55fb55d048c62d8a466c94348ac",
+      "dirty": false
+    }
+  },
+  "input_files": {
+    "devito_shot1d": {
+      "path": "/home/masa/GeoValification/benchmarks/reflectivity_layered/out/devito_shot1d.npz",
+      "sha256": "88298d8058b647dc3dde06d7d9753da517ad13ee70d09ef7dc96a08b19c6ebb9",
+      "bytes": 108510,
+      "git": {
+        "root": "/home/masa/GeoValification",
+        "sha": "179dc4bd7e9fd55fb55d048c62d8a466c94348ac",
+        "dirty": false
+      }
+    },
+    "devito_meta": {
+      "path": "/home/masa/GeoValification/benchmarks/reflectivity_layered/out/devito_meta.json",
+      "sha256": "c696f78c6473e2089be3ce0f8520929d8bc073add6ce122831ad09d945bc4e29",
+      "bytes": 284,
+      "git": {
+        "root": "/home/masa/GeoValification",
+        "sha": "179dc4bd7e9fd55fb55d048c62d8a466c94348ac",
+        "dirty": false
+      }
+    }
+  },
+  "parameters": {
+    "c1": 2000.0,
+    "c2": 3000.0,
+    "z_interface": 1900.0,
+    "z_src": 1400.0,
+    "z_rec": 1300.0,
+    "dx": 1.0,
+    "dt": 0.0001,
+    "f0": 25.0,
+    "t0": 0.06,
+    "tmax": 0.9,
+    "space_order": 8,
+    "density": "constant",
+    "solver": "devito 1D acoustic, Dirichlet edges (echo-free window)"
+  }
+}

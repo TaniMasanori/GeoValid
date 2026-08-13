@@ -1,0 +1,46 @@
+{
+  "generation": {
+    "command": "venv/bin/python benchmarks/dispersion_layered/compare_dispersion.py",
+    "script": "/home/masa/GeoValification/benchmarks/dispersion_layered/compare_dispersion.py",
+    "timestamp_utc": "2026-08-13T22:55:39.791202+00:00",
+    "output_figure": "/home/masa/GeoValification/benchmarks/dispersion_layered/out/figures/fig_dispersion_curve.png"
+  },
+  "input_files": {
+    "disba_curve": "/home/masa/GeoValification/benchmarks/dispersion_layered/out/disba_curve.npz"
+  },
+  "parameters": {
+    "model": {
+      "thickness_m": [
+        20.0,
+        0.0
+      ],
+      "vp_m_s": [
+        866.0254037844386,
+        1732.0508075688772
+      ],
+      "vs_m_s": [
+        500.0,
+        1000.0
+      ],
+      "rho_kg_m3": [
+        1800.0,
+        2000.0
+      ]
+    },
+    "mode": 0,
+    "f_lo_hz": 0.05,
+    "f_hi_hz": 100.0,
+    "nfreq": 61,
+    "status": "ok",
+    "disba_version": "0.7.0"
+  },
+  "plot_settings": {
+    "mode": "paper",
+    "dpi": 300,
+    "figure_size_inches": [
+      6.5,
+      4.0
+    ],
+    "colormap": null
+  }
+}

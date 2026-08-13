@@ -42,6 +42,11 @@ amplitude error < 5%; both per the cross-solver bands in the Manuscript-2 valida
 plan. Rationale: below these levels, kernel/source errors are indistinguishable from
 windowing choices for this program's uses.
 
+![Devito vs analytic trace overlay](../results/greens_homog/figures/fig_overlay_traces.png)
+
+*Measured (Devito vs analytic line source, [full report](../results/greens_homog/report.md)):
+traveltime error 0.025%, NCC ≥ 0.9999 per offset, spreading-ratio error 0.18%.*
+
 ## (b) Lamb's problem
 
 **What it tests.** The free surface: Rayleigh-wave existence, velocity, and amplitude;
@@ -92,6 +97,13 @@ rather than building one.
 **Default gates.** Interface two-way traveltimes < 1%; primary reflection amplitude
 ratios < 5% in-band.
 
+![Devito vs Goupillaud reflectivity events](../results/reflectivity_layered/figures/fig_trace_events.png)
+
+*Measured (Devito 1D vs Goupillaud, [full report](../results/reflectivity_layered/report.md)):
+reflection traveltime error 0.10%, reflection-coefficient error 0.44%, direct/reflection
+shape NCC 0.99998 — with the step-response (integrated-wavelet) register-row diagnostic
+overlaid.*
+
 ## (d) Surface-wave dispersion curves
 
 **What it tests.** Phase/group velocity of Rayleigh (and Love) modes in a layered
@@ -110,12 +122,23 @@ to cross-check disba itself.
 **Implementation.** `geoval.benchmarks.dispersion` (disba wrap + in-house half-space
 root). Gate pattern: extract a dispersion image from the simulated gather (MASW
 phase-shift, as in `post2d_dispersion.py`), pick the fundamental mode, compare to the
-disba forward curve for the model actually simulated.
+disba forward curve for the model actually simulated. The forward-curve half is
+runnable today — `make benchmark-dispersion` (`benchmarks/dispersion_layered/`)
+verifies the disba reference curve itself against the closed-form half-space anchors
+at both frequency limits, plus bounds and monotonicity gates (verify-the-verifier);
+the MASW-extraction half remains the pilot item.
 
 **Default gates.** Picked fundamental-mode phase velocity within 2% of the theoretical
 curve across the well-excited band. Rationale: 2% is the typical picking repeatability
 of the phase-shift transform at this program's aperture; demanding less gates the
 picker, not the simulation.
+
+![Rayleigh dispersion curve vs closed-form anchors](../results/dispersion_layered/figures/fig_dispersion_curve.png)
+
+*Measured ([full report](../results/dispersion_layered/report.md)): the disba
+fundamental mode for a 20 m Vs=500 layer over a Vs=1000 half-space meets the
+closed-form Rayleigh velocities at both limits (0.105% at 0.05 Hz, 1.5e-7 at 100 Hz)
+and is monotone.*
 
 ## Coverage map
 
@@ -125,6 +148,10 @@ picker, not the simulation.
 | (b) Lamb's problem | ✔ | ✔ | — | — |
 | (c) reflectivity | ✔ | — | ✔ | — |
 | (d) dispersion curves | — | ✔ (velocity only) | — | ✔ |
+
+Runnable today: (a), (c), (d) — `make benchmarks`, with committed snapshots in
+`results/`; (b) reports SKIP until Gar6more2D is built
+(`benchmarks/lamb_halfspace/README.md`).
 
 No single benchmark covers a realistic run; the set does. What remains uncovered —
 lateral heterogeneity, absorbing boundaries — is handled by solution-verification

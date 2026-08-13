@@ -22,6 +22,7 @@ numerically and physically sound before it is interpreted.
 | Handbook | `handbook/` | The methodology: per-stage V&V protocols as checklists + decision trees, grounded in the formal V&V literature (Oberkampf & Roy; Roache; ASME V&V 10/20) |
 | Toolkit | `src/geoval/` | Checks/gates framework, comparison metrics, analytical benchmarks, IO adapters, provenance manifests |
 | Benchmarks | `benchmarks/` | Runnable solver-vs-analytic comparisons (Green's functions, dispersion, reflectivity, Lamb's problem) |
+| Results | `results/` | Curated snapshots of the benchmark reports + figures, promoted from clean-tree runs |
 | Examples | `examples/` | `minimal_report/` (20-line intro) and `overthrust_pilot/` (retrofit of the SPECFEM Overthrust study) |
 
 ## Quickstart
@@ -35,6 +36,28 @@ make lint            # ruff check
 A verification run is a plain Python script: build `Check`s, add their results to a `Report`,
 and `Report.write()` emits `report.md` + `report.json` + figures (each with a JSON sidecar).
 Every `Tolerance` carries a mandatory `rationale` — see `handbook/08_gate_design.md` for why.
+
+## Benchmark results
+
+Curated snapshots of the verification reports live in [`results/`](results/), promoted
+from clean-tree runs by `make benchmarks results`. Per-run `out/` stays untracked; the
+promote step refuses dirty-tree, SKIP, or FAIL reports, so every committed snapshot is a
+PASS/WARN from identifiable code.
+
+| family | headline gates (measured) | report |
+|---|---|---|
+| Homogeneous 2D acoustic: Devito vs analytic line source | traveltime 0.025%, NCC ≥ 0.9999, spreading ratio 0.18% | [report](results/greens_homog/report.md) |
+| 1D two-layer: Devito vs closed-form reflectivity | traveltime 0.10%, reflection coefficient 0.44%, shape NCC 0.99998 | [report](results/reflectivity_layered/report.md) |
+| Layered Rayleigh dispersion: disba vs closed-form anchors | limit errors 0.105% (0.05 Hz) and 1.5e-7 (100 Hz), monotone | [report](results/dispersion_layered/report.md) |
+
+![Devito vs analytic trace overlay](results/greens_homog/figures/fig_overlay_traces.png)
+
+*Devito vs analytic line-source traces at 300–1200 m offsets (`greens_homog`).*
+
+![Rayleigh dispersion curve vs closed-form anchors](results/dispersion_layered/figures/fig_dispersion_curve.png)
+
+*disba fundamental mode for a 20 m Vs=500 layer over a Vs=1000 half-space, pinned by the
+closed-form Rayleigh velocities at both frequency limits (`dispersion_layered`).*
 
 ## Handbook table of contents
 
@@ -63,14 +86,20 @@ Done (v0.1, 2026-08):
 - Benchmarks passing end-to-end vs Devito: homogeneous 2D acoustic vs analytic line
   source (traveltime 0.025%, spreading 0.18%); 1D two-layer vs closed-form
   reflectivity (traveltime 0.10%, reflection coefficient 0.44%)
-- 54-test suite incl. mutation tests proving every gate can FAIL
+- Dispersion benchmark: disba reference curve verified against the closed-form
+  half-space Rayleigh anchors at both frequency limits (0.105% / 1.5e-7), plus
+  bounds and monotonicity gates; pyrocko `ahfullgreen` cross-check of the in-house
+  Green's functions (extras test)
+- Committed `results/` snapshots with figures, promoted by a guard that refuses
+  dirty-tree, SKIP, or FAIL reports
+- 59-test suite incl. mutation tests proving every gate can FAIL
 
 Next:
 
 - Lamb's problem adapter for Gar6more2D (Cagniard–de Hoop reference; build docs in
   `benchmarks/lamb_halfspace/`)
-- MASW-vs-disba dispersion benchmark; pyrocko `ahfullgreen` cross-check of the
-  in-house Green's functions
+- MASW-extraction gate against the committed disba reference curve (pick the
+  fundamental mode from a simulated gather; `benchmarks/dispersion_layered/README.md`)
 - Pilot retrofit on a production SPECFEM3D study (boundary-accuracy, mesh-refinement,
   strain-identity, and dispersion gates as `geoval` checks)
 - Deepen the per-stage handbook chapters from pilot experience

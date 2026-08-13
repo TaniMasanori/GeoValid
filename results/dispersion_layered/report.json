@@ -1,0 +1,179 @@
+{
+  "title": "layered dispersion: disba curve vs closed-form anchors",
+  "overall": "PASS",
+  "checks": [
+    {
+      "name": "mode existence and physical bounds",
+      "status": "PASS",
+      "metrics": {
+        "nan_frac": 0.0,
+        "bound_low_rel": -5.127362482981412e-07,
+        "bound_high_rel": -0.0010490592246346826,
+        "vr_layer": 459.7008433809831,
+        "vr_halfspace": 919.4016867619662
+      },
+      "tolerances": [
+        {
+          "metric": "nan_frac",
+          "op": "<=",
+          "value": 0.0,
+          "warn": null,
+          "rationale": "the fundamental mode exists across the sampled band for this model (measured); a NaN means the disba call or the frequency re-alignment in geoval.benchmarks.dispersion broke \u2014 a harness gate, not physics",
+          "metric_value": 0.0,
+          "status": "PASS"
+        },
+        {
+          "metric": "bound_low_rel",
+          "op": ">=",
+          "value": -0.001,
+          "warn": null,
+          "rationale": "fundamental-mode phase velocity is bounded below by the layer Rayleigh velocity; 1e-3 slack covers measured disba root noise (handbook ch. 08 source ii)",
+          "metric_value": -5.127362482981412e-07,
+          "status": "PASS"
+        },
+        {
+          "metric": "bound_high_rel",
+          "op": "<=",
+          "value": 0.001,
+          "warn": null,
+          "rationale": "phase velocity is bounded above by the half-space Rayleigh velocity, same measured-noise slack (ch. 08 source ii)",
+          "metric_value": -0.0010490592246346826,
+          "status": "PASS"
+        }
+      ],
+      "figures": [
+        "/home/masa/GeoValification/benchmarks/dispersion_layered/out/figures/fig_dispersion_curve.png"
+      ],
+      "details": ""
+    },
+    {
+      "name": "low-frequency limit (half-space Rayleigh velocity)",
+      "status": "PASS",
+      "metrics": {
+        "lowf_rel_err": 0.0010490592246347186,
+        "c_at_f_lo": 918.4371799413238,
+        "vr_halfspace": 919.4016867619662
+      },
+      "tolerances": [
+        {
+          "metric": "lowf_rel_err",
+          "op": "<",
+          "value": 0.005,
+          "warn": null,
+          "rationale": "0.2% disba-vs-closed-form band (extras cross-check, tests/test_dispersion_reflectivity.py) plus the measured ~0.1% finite-wavelength bias at h/lambda ~ 1e-3, with margin (handbook ch. 08 source ii)",
+          "metric_value": 0.0010490592246347186,
+          "status": "PASS"
+        }
+      ],
+      "figures": [],
+      "details": ""
+    },
+    {
+      "name": "high-frequency limit (layer Rayleigh velocity)",
+      "status": "PASS",
+      "metrics": {
+        "highf_rel_err": 1.511210965254861e-07,
+        "c_at_f_hi": 459.70091285147856,
+        "vr_layer": 459.7008433809831
+      },
+      "tolerances": [
+        {
+          "metric": "highf_rel_err",
+          "op": "<",
+          "value": 0.002,
+          "warn": null,
+          "rationale": "the 0.2% disba-vs-closed-form agreement measured by the extras cross-check (handbook ch. 08 source ii)",
+          "metric_value": 1.511210965254861e-07,
+          "status": "PASS"
+        }
+      ],
+      "figures": [],
+      "details": ""
+    },
+    {
+      "name": "normal dispersion (monotonicity)",
+      "status": "PASS",
+      "metrics": {
+        "max_upstep_rel": 6.638576850985823e-07
+      },
+      "tolerances": [
+        {
+          "metric": "max_upstep_rel",
+          "op": "<=",
+          "value": 0.001,
+          "warn": null,
+          "rationale": "c(f) must decrease for this stiffening-with-depth model; measured disba root-finder noise at the flat asymptote is 7e-7 relative, so 1e-3 still fails any real mode-crossing artifact (ch. 08 source ii)",
+          "metric_value": 6.638576850985823e-07,
+          "status": "PASS"
+        }
+      ],
+      "figures": [],
+      "details": ""
+    }
+  ],
+  "generation": {
+    "command": "venv/bin/python benchmarks/dispersion_layered/compare_dispersion.py",
+    "timestamp_utc": "2026-08-13T22:55:39.801540+00:00",
+    "host": "masa-System-Product-Name",
+    "python": "3.13.5",
+    "packages": {
+      "geoval": "0.1.0",
+      "numpy": "2.5.2",
+      "scipy": "1.18.0",
+      "matplotlib": "3.11.1"
+    },
+    "geoval_git": {
+      "root": "/home/masa/GeoValification",
+      "sha": "179dc4bd7e9fd55fb55d048c62d8a466c94348ac",
+      "dirty": false
+    }
+  },
+  "input_files": {
+    "disba_curve": {
+      "path": "/home/masa/GeoValification/benchmarks/dispersion_layered/out/disba_curve.npz",
+      "sha256": "8035d69d72b1e61d77c389924121bccbe4d25698d8295219a176dbff2b786e6a",
+      "bytes": 1474,
+      "git": {
+        "root": "/home/masa/GeoValification",
+        "sha": "179dc4bd7e9fd55fb55d048c62d8a466c94348ac",
+        "dirty": false
+      }
+    },
+    "disba_meta": {
+      "path": "/home/masa/GeoValification/benchmarks/dispersion_layered/out/disba_meta.json",
+      "sha256": "cf7f819771d12829bdcf9e8b7eed81fe5c54ba70a70412dc6a908617288c652a",
+      "bytes": 357,
+      "git": {
+        "root": "/home/masa/GeoValification",
+        "sha": "179dc4bd7e9fd55fb55d048c62d8a466c94348ac",
+        "dirty": false
+      }
+    }
+  },
+  "parameters": {
+    "model": {
+      "thickness_m": [
+        20.0,
+        0.0
+      ],
+      "vp_m_s": [
+        866.0254037844386,
+        1732.0508075688772
+      ],
+      "vs_m_s": [
+        500.0,
+        1000.0
+      ],
+      "rho_kg_m3": [
+        1800.0,
+        2000.0
+      ]
+    },
+    "mode": 0,
+    "f_lo_hz": 0.05,
+    "f_hi_hz": 100.0,
+    "nfreq": 61,
+    "status": "ok",
+    "disba_version": "0.7.0"
+  }
+}
