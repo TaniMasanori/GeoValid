@@ -1,0 +1,4 @@
+# Optional benchmark backends. Everything here degrades to SKIP-with-reason
+# in geoval when absent; install with `make install-extras`.
+disba>=0.6      # layered surface-wave dispersion (Haskell-Thomson family)
+pyrocko>=2024.1 # ahfullgreen analytical full-space; independent cross-check of geoval.benchmarks.greens

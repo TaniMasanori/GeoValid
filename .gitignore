@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+# generated verification outputs (reports are per-run artifacts, not source)
+reports/
+benchmarks/*/out/
+examples/*/out/

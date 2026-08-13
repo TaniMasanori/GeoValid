@@ -1,0 +1,17 @@
+# Minimal packaging so `pip install -e .` makes geoval importable from other
+# repos (Specfem_Kaetsu, DASGeo_Optimization) — install driver remains
+# `make venv install` (venv + requirements.txt, house convention).
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geoval"
+version = "0.1.0"
+description = "Verification & validation toolkit for computational geophysics"
+requires-python = ">=3.10"
+# Runtime deps are intentionally not pinned here; requirements.txt drives installs.
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
