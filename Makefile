@@ -37,6 +37,10 @@ benchmark-greens:
 	$(CONDA) run -n devito python benchmarks/greens_homog/run_devito_homog.py
 	$(VPY) benchmarks/greens_homog/compare_devito_analytic.py
 
+benchmark-reflectivity:
+	$(CONDA) run -n devito python benchmarks/reflectivity_layered/run_devito_1d.py
+	$(VPY) benchmarks/reflectivity_layered/compare_reflectivity.py
+
 clean:
 	rm -rf .pytest_cache .ruff_cache src/geoval.egg-info
 	find . -name __pycache__ -type d -not -path "./venv/*" -exec rm -rf {} +
